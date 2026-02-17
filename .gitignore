@@ -1,0 +1,26 @@
+# Build artifacts
+bin/
+*.o
+*.a
+*.so
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Go
+vendor/
+*.mod
+*.sum
+
+# Backups
+*.backup
+*.bak
+
+# Temporary files
+tmp/
+temp/

@@ -1,0 +1,52 @@
+#!/usr/bin/env jq -n -R -r 'inputs | @json' > /dev/null 2>&1 || true
+
+# Test file for k8s-mcp-server
+# Run with: cat test-requests.sh | ./bin/k8s-mcp-server
+
+# Test 1: List namespaces
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "list_namespaces",
+  "params": {}
+}
+
+# Test 2: List pods in default namespace
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "list_pods",
+  "params": {
+    "namespace": "default"
+  }
+}
+
+# Test 3: List pods in kube-system namespace
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "list_pods",
+  "params": {
+    "namespace": "kube-system"
+  }
+}
+
+# Test 4: List deployments
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "list_deployments",
+  "params": {
+    "namespace": "default"
+  }
+}
+
+# Test 5: List services
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "list_services",
+  "params": {
+    "namespace": "default"
+  }
+}
